@@ -1,0 +1,643 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem,booktabs,xcolor,xurl}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\sloppy
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\Cl}{\mathbb{C}_\ell}
+\newcommand{\chiK}{\chi_K}
+\newcommand{\LK}{\Lambda_K}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\pair}[1]{\langle #1\rangle}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\rmx}{\mathrm x}
+\newcommand{\rmy}{\mathrm y}
+\newcommand{\sfin}{s_{\mathrm{fin}}}
+
+\title[Jets of CM theta functions at non-split primes]{Divisibility of jets of CM theta functions\\
+at non-split primes}
+\author{[Authors to be decided]}
+\date{Draft of 27 November 2026}
+
+\begin{document}
+
+\begin{abstract}
+Let $K=\Q(\sqrt{-d})$ with $d\equiv7\bmod8$ prime, and let $\theta$ be the normalised theta function
+of an elliptic curve with complex multiplication by $\cO_K$. Fix a prime $\ell$ that does not split
+in $K$, so that the curve is supersingular at $\ell$. After a scaling $z\mapsto\varpi z$ with
+$v_\ell(\varpi)=1/(q_\ell-1)$, the theta function is an integral power series times
+$\exp(c_\varpi\Xi)$, where $\Xi$ is congruent to a combination of \emph{couplings} $z^{\ell^e}z$
+with $e$ odd. In many variables indexed by the CM type of a cyclotomic extension of $K$, the
+couplings pair each place $\tau$ with its \emph{partner} $-\ell^e\tau$. We prove that every power
+series of this shape has Taylor coefficients along products of linear forms divisible by an explicit
+power of $\ell$, the \emph{predicted divisibility}, up to a loss logarithmic in the degree; that the
+one-variable rate $\gamma_\ell=\ell/(\ell^2-1)$ is attained; and that the predicted divisibility,
+weighted by $2\log\ell$ and summed over $\ell$, is the prime sum
+$\sum_n\Lambda(n)(1-\chiK(n))\bigl(y/n-\kappa\bigr)_+$. Every elementary identity and both main
+inequalities are checked by exact computation, and the formal-group input is checked on two CM
+curves.
+\end{abstract}
+
+\maketitle
+\tableofcontents
+
+%======================================================================
+\section{Introduction}
+
+\subsection{Background}
+Taylor coefficients of elliptic and modular functions at CM points are classical objects: Hurwitz's
+numbers for the lemniscate, the Bernoulli--Hurwitz numbers, and the derivatives of modular forms at
+CM points studied by Ramanujan. Their $p$-adic behaviour depends sharply on the reduction type. At
+ordinary primes they satisfy Kummer-type congruences; at supersingular primes they tend to be highly
+divisible. Katz observed that special values of $L$-functions of CM elliptic curves are highly
+divisible by supersingular primes~\cite{katz}. Guerzhoy showed, for a CM point of discriminant $-3$,
+that the valuations of iterated Ramanujan derivatives grow without bound at primes $p\equiv2\bmod3$
+\cite{guerzhoy}. Bannai and Kobayashi~\cite{bk} studied the power series of algebraic theta
+functions in the supersingular case and their relation to Eisenstein--Kronecker numbers.
+
+This paper studies theta functions of a CM curve along linear forms over a cyclotomic CM field, at
+a supersingular prime $\ell$. Two phenomena interact:
+\begin{itemize}
+\item \emph{Lubin--Tate.} After the scaling $z\mapsto\varpi z$, $v(\varpi)=1/(q_\ell-1)$, the formal
+group of the curve becomes integral, and jets of order $n$ are divisible at Katz's rate
+$\gamma_\ell n$ with $\gamma_\ell=\ell/(\ell^2-1)=\ell^{-1}+\ell^{-3}+\cdots$.
+\item \emph{Frobenius on the CM type.} An odd power of Frobenius at an inert prime acts on $K$ as
+complex conjugation. So the $\ell^e$-th power at a place $\tau$ of a CM field is, modulo $\ell$,
+complex conjugation at another place, the \emph{partner} $-\ell^e\tau$. The terms of $\log\theta$
+that obstruct integrality pair each place with its partner.
+\end{itemize}
+The outcome is a predicted divisibility that is reduced by the orders of differentiation at the
+partners. Summed over primes it is a prime sum over the primes that do not split in $K$.
+
+\subsection{Setting}
+Fix a prime $d\equiv7\bmod8$, $K=\Q(\sqrt{-d})$ and $\chiK=(\tfrac{-d}{\cdot})$. Then $2$ splits in
+$K$, and every inert prime is odd. For a prime $\ell$ with $\chiK(\ell)\ne1$ let $\pi_\ell$ be the
+prime of $K$ above $\ell$ and $q_\ell$ its norm. Put
+\[
+(\pi_\ell,q_\ell,v(\pi_\ell))=\begin{cases}(\ell,\ell^2,1)&\ell\text{ inert},\\
+(\sqrt{-d},d,\tfrac12)&\ell=d,\end{cases}\qquad
+\rho_\ell=\frac{v(\pi_\ell)}{q_\ell-1},\qquad\gamma_\ell=\frac1{\ell-1}-\rho_\ell .
+\]
+Here $v$ is the valuation of $\Cl$ with $v(\ell)=1$, $\cO$ is its valuation ring, and a power
+series is \emph{integral} if its coefficients lie in $\cO$. Let $I_\ell^\circ$ be the set of odd
+$e\ge1$ if $\ell$ is inert and of all $e\ge0$ if $\ell=d$, and $I_\ell=I_\ell^\circ\setminus\{0\}$.
+Write $s_\ell(n)$ for the base-$\ell$ digit sum and $u_+=\max(u,0)$.
+
+For places we fix $N\ge1$ such that every prime dividing $N$ splits in $K$ and the $N$-th cyclotomic
+polynomial is irreducible over $K$, and put $E=K(\zeta_N)$, $\zeta=\zeta_N$. Then
+$\Gal(E/K)\cong(\Z/N)^\times$. A fixed embedding $E\to\C$ composed with $\Gal(E/K)$ gives a CM type
+$\Phi$, identified with $(\Z/N)^\times$; put $f=\#\Phi$. For $\nu$ prime to $N$ and $\tau\in\Phi$,
+$\nu\tau$ is the product in $(\Z/N)^\times$; for $\tau$ as an embedding,
+$(\nu\tau)(w)=\tau(\sigma_\nu w)$, where $\sigma_\nu\zeta=\zeta^\nu$.
+
+\subsection{Couplings and the normal form}
+For variables $z_{\tau,i}$ ($\tau\in\Phi$, $i$ in a finite set) and $e\in I_\ell^\circ$, the
+\emph{coupling} is
+\[
+\Gamma_e=\sum_{\tau,i}z_{\tau,i}^{\ell^e}\,z_{-\ell^e\tau,i}.
+\]
+It pairs the place $\tau$ with its \emph{partner} $-\ell^e\tau$. Put $c_\varpi=\varpi^{\ell+1}/\ell$.
+
+\begin{definition}[Normal form]\label{def:nf}
+A power series $F$ in the $z_{\tau,i}$ has the \emph{normal form} at $\ell$ if, for some $\varpi$ with
+$v(\varpi)=\rho_\ell$, some $\lambda_{ej}\in\cO$ and some integral $\mathcal W$,
+\[
+F(\varpi z)=\mathcal W(z)\,\exp\bigl(c_\varpi\,\Xi(z)\bigr),\qquad
+\Xi=\sum_{e\in I_\ell^\circ}\sum_{j\ge0}\lambda_{ej}\,\Gamma_e^{\ell^j}.
+\]
+\end{definition}
+
+Although $c_\varpi$ is not integral, $v(c_\varpi\pi_\ell)=1/(\ell-1)$ (Lemma~\ref{lem:legendre}), so
+any multiple of $\pi_\ell$ in the exponent is harmless. The obstruction to integrality is
+concentrated in the couplings.
+
+\subsection{Results}
+
+\setcounter{mainthm}{1}
+\begin{mainthm}[The count]\label{thm:B}
+Let $\chiK(\ell)\ne1$ and let $F$ have the normal form at $\ell$ in variables $z_{\tau,j,\psi}$, with
+rows $j\le n'$, columns $\psi\le n$, and couplings
+$\Gamma_e=\sum_{\tau,j,\psi}z_{\tau,j,\psi}^{\ell^e}z_{-\ell^e\tau,j,\psi}$. Let $\xi_\tau\in\cO^n$
+for each $\tau$, and let $P$ be a product of $B$ derivations, $a_\tau$ of them of the form
+$\sum_\psi\xi_{\tau,\psi}\,\partial/\partial z_{\tau,j,\psi}$ for some row $j$. Then
+\[
+v\bigl((P(\partial)F)(0)\bigr)\ \ge\ D_\ell(a)-f n'\bigl(1+\log_\ell\max(B,1)\bigr),
+\]
+where the \emph{predicted divisibility} is
+\[
+D_\ell(a)=v(\pi_\ell)\sum_{\tau\in\Phi}\sum_{e\in I_\ell}
+\Bigl(\frac{a_\tau}{\ell^e}-a_{-\ell^e\tau}\Bigr)_+-[\ell=d]\,\frac12\sum_{\tau}\min\bigl(a_\tau,a_{-\tau}\bigr).
+\]
+\end{mainthm}
+
+With no partners ($a_{-\ell^e\tau}=0$), $D_\ell(a)=\gamma_\ell B$: this is Katz's rate. Each partner
+of order $a_{\tau'}$ removes up to $a_{\tau'}$ units of $v(\pi_\ell)$ from the saving at $\tau$.
+Theorem~\ref{thm:B} is unconditional. It applies to theta functions through the next result.
+
+\setcounter{mainthm}{0}
+\begin{mainthm}[Theta products]\label{thm:A}
+Let $C$ be a CM lattice satisfying Hypothesis~\ref{hyp:curve}, and $\chiK(\ell)\ne1$.
+\begin{enumerate}[label=(\alph*)]
+\item There are $\varpi$ with $v(\varpi)=\rho_\ell$, integral $\mathcal W,\Xi$ with $\Xi(0)=0$, and
+$\lambda_{ej}\in\cO$, the $\lambda_{e0}$ units if $\ell$ is inert, with
+\[
+\theta(\varpi z)=\mathcal W(z)\exp\bigl(c_\varpi\Xi(z)\bigr),\qquad
+\Xi\equiv\sum_{e\in I_\ell^\circ}\sum_{j\ge0}\lambda_{ej}(z^{\ell^e}z)^{\ell^j}\pmod{\pi_\ell}.
+\]
+\item For every resolution of the identity $(u_j,c_j)$ by vectors integral above $\ell$
+(Definition~\ref{def:resolution}) and every integral series $H$ in the $\rmy(u_j^\dagger z)$, the
+series $\prod_j\theta(u_j^\dagger z)^{c_j}\cdot H$ has the normal form.
+\end{enumerate}
+\end{mainthm}
+
+Part~(b) is deduced from part~(a) in Section~\ref{sec:many}. Part~(a) is machine-checked in Lean
+(Section~\ref{sec:onecurve} gives the argument and says what is taken from the formal proof).
+
+\setcounter{mainthm}{2}
+\begin{mainthm}[The rate is attained]\label{thm:C}
+Under Hypothesis~\ref{hyp:curve}, every $h\in\cO[[\rmy]]$ has
+$v(h^{(n)}(0))\ge\gamma_\ell n-s_\ell(n)/(\ell-1)$ for all $n$, and some $h\in\cO[[\rmy]]$ has
+\[
+v\bigl(h^{(n)}(0)\bigr)=\gamma_\ell\,n-\frac1{\ell-1}+\rho_\ell\qquad\text{for every }n=q_\ell^j,\ j\ge0.
+\]
+\end{mainthm}
+
+\setcounter{mainthm}{3}
+\begin{mainthm}[The prime sum]\label{thm:D}
+Let $\LK(n)=\Lambda(n)(1-\chiK(n))$, $\kappa\colon\Phi\to\R_{>0}$, and, for $y\ge0$,
+\[
+\sfin(y,\tau)=\sum_{\nu\ge1}\LK(\nu)\Bigl(\frac y\nu-\kappa(-\nu\tau)\Bigr)_+,\qquad
+s_\ell(y,\tau)=v(\pi_\ell)\sum_{e\in I_\ell}\Bigl(\frac y{\ell^e}-\kappa(-\ell^e\tau)\Bigr)_+ .
+\]
+Then $\sfin(y,\tau)=\sum_\ell2\log\ell\cdot s_\ell(y,\tau)$. If $a_{\tau'}=\kappa(\tau')$ at all
+partners and $\ell\ne d$, the $\tau$-term of $D_\ell(a)$ in Theorem~\ref{thm:B} is
+$s_\ell(a_\tau,\tau)$.
+\end{mainthm}
+
+So the divisibility guaranteed by Theorem~\ref{thm:B}, read through $2\log\ell$ (sizes are squared
+norms), is a weighted sum over the primes that do not split in $K$. Without partners it reduces to
+the local identity $2\gamma_\ell\log\ell=\sum_{e\ge1}\LK(\ell^e)\ell^{-e}$.
+
+\subsection{Verification}
+The repository of this paper contains three scripts (Section~\ref{sec:numerics}). They check every
+elementary identity exactly, test Theorem~\ref{thm:B} on series in normal form in five
+configurations, and test the Lubin--Tate input behind Theorem~\ref{thm:C} on the CM curves
+$y^2=x^3-x$ and $y^2+xy=x^3-x^2-2x-1$.
+
+\subsection{Provenance}
+The results come from one part of a Lean~4 development (\texttt{lsernau/grh-lean}, folder
+\texttt{grh/src/New/Derivatives}). That development implements a method of Levent Alp\"oge, and its
+documents say the Lean text was written by Claude (Anthropic). An exposition is in
+\emph{GRH-reading.pdf} (\texttt{gmailbob/verify-RH-Lean}, Section~6). The present text was written
+with Claude. Theorem~\ref{thm:B} is proved here in a self-contained form for rows, with a smaller loss
+than the Lean statement. Theorems~\ref{thm:C} and~\ref{thm:D} and Theorem~\ref{thm:A}(b) are proved
+here in full. Theorem~\ref{thm:A}(a) is taken from the Lean development, with the argument given in
+outline. Authorship and credit must be settled before submission.
+
+%======================================================================
+\section{Arithmetic preliminaries}
+
+\begin{lemma}[Legendre and Dwork]\label{lem:legendre}
+\begin{enumerate}[label=(\alph*)]
+\item $v(n!)-n\rho_\ell=\gamma_\ell n-s_\ell(n)/(\ell-1)\ \ge\ \gamma_\ell n-1-\log_\ell n$ for $n\ge1$.
+\item If $v(c)=1/(\ell-1)$ then $v(c^n/n!)=s_\ell(n)/(\ell-1)\ge0$. Hence $\exp(cG)$ is integral for
+every integral $G$ with $G(0)=0$.
+\item $v(c_\varpi\pi_\ell)=1/(\ell-1)$ when $v(\varpi)=\rho_\ell$.
+\item For inert $\ell$, $\gamma_\ell=\ell/(\ell^2-1)$; for $\ell=d$, $\gamma_d=1/(2(d-1))$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Legendre's formula $v(n!)=(n-s_\ell(n))/(\ell-1)$; $n$ has at most $1+\log_\ell n$ digits, each
+$\le\ell-1$. (b) $v(c^n/n!)=n/(\ell-1)-v(n!)$. Each $c^nG^n/n!$ is integral and only finitely many
+contribute to a given degree. (c) Inert: $(\ell+1)/(\ell^2-1)-1+1=1/(\ell-1)$. For $\ell=d$:
+$(d+1)/(2(d-1))-1+\tfrac12=1/(d-1)$. (d) $1/(\ell-1)-1/(\ell^2-1)=\ell/(\ell^2-1)$ and
+$1/(d-1)-\tfrac12/(d-1)$.
+\end{proof}
+
+\begin{lemma}[Local identity]\label{lem:local}
+For a prime power $\ell^e$, $e\ge1$: $\LK(\ell^e)=2v(\pi_\ell)\log\ell\cdot[e\in I_\ell]$, where
+$v(\pi_\ell)$ and $I_\ell$ are read as $0$ and $\emptyset$ for split $\ell$. Consequently
+$2\gamma_\ell\log\ell=\sum_{e\ge1}\LK(\ell^e)\ell^{-e}$ for every prime $\ell$.
+\end{lemma}
+
+\begin{proof}
+Split $\ell$: $\chiK(\ell^e)=1$. Inert $\ell$: $\chiK(\ell^e)=(-1)^e$, so
+$1-\chiK(\ell^e)=2[e\text{ odd}]$. $\ell=d$: $\chiK(d^e)=0$, so $\LK(d^e)=\log d=2\cdot\tfrac12\log d$.
+For the sum: $2\log\ell\sum_{e\text{ odd}}\ell^{-e}=2\log\ell\cdot\ell/(\ell^2-1)$, and
+$\log d\sum_{e\ge1}d^{-e}=\log d/(d-1)$.
+\end{proof}
+
+%======================================================================
+\section{The CM curve and its formal group}\label{sec:curve}
+
+A \emph{CM lattice} is a lattice $\Lambda\subset\C$ stable under $\cO_K$, with a point $t_0$ of order
+two such that $\wp''(t_0)=2$. Its \emph{theta function} $\theta$ is the translate by $t_0$ of the
+Weierstrass sigma function, twisted to a theta function and normalised by $\theta(0)=1$. Put
+$g=-\log\theta$ and
+\[
+\rmx=\wp(z+t_0)-\wp(t_0)=z^2+\cdots,\qquad\rmy=\tfrac12\bigl(\wp'(z+t_0)-a_1\rmx\bigr)=z+\cdots .
+\]
+With $e_1=\wp(t_0)$, one has $(e_1-e_2)(e_1-e_3)=\tfrac12\wp''(t_0)=1$ and
+$(\wp'/2)^2=\rmx(\rmx^2+3e_1\rmx+1)$. So with $a_1^2=12e_1$ the curve is
+$\rmy^2+a_1\rmx\rmy=\rmx^3+\rmx$. Taylor series at $0$ are read in $\Cl$ through a fixed isomorphism
+$\iota\colon\C\cong\Cl$, and $\cO[[\rmy]]$ denotes the integral power series in $\rmy$, viewed as
+series in $z$.
+
+\begin{hypothesis}[The formal group]\label{hyp:curve}
+Let $\chiK(\ell)\ne1$. The CM lattice $C$ satisfies:
+\begin{enumerate}[label=(\alph*)]
+\item $\cO[[\rmy]]$ contains $\rmx$ and is stable under $d/dz$;
+\item the part $\mathcal U$ of $\rmy$ in degrees $\equiv1\bmod q_\ell-1$ satisfies
+$\cO[[\mathcal U]]=\cO[[\rmy]]$;
+\item for some $\varpi$ with $v(\varpi)=\rho_\ell$, $\mathcal Y(z)=\mathcal U(\varpi z)/\varpi$ is integral
+and $\mathcal Y\equiv\sum_{j\ge0}z^{q_\ell^j}\pmod{\pi_\ell}$.
+\end{enumerate}
+\end{hypothesis}
+
+These statements are proved in the Lean development for the curve $\C/\Omega_0\cO_K$ of the
+original application (\texttt{Lib/CM/FormalGroup}), after Lubin--Tate~\cite{lubintate}. They are the
+Lubin--Tate description of the formal group of a supersingular CM curve. Part~(c) says that
+$\varpi^{-1}\exp_F(\varpi z)$ is congruent to the special Lubin--Tate series. Section~\ref{sec:numerics}
+checks the corresponding statement for the formal exponential of two CM curves at several inert
+primes.
+
+\begin{corollary}[Katz's rate]\label{cor:katz}
+Under Hypothesis~\ref{hyp:curve}, $h(\varpi z)$ is integral for every $h\in\cO[[\rmy]]$. Hence
+$v(h^{(n)}(0))\ge v(n!)-n\rho_\ell=\gamma_\ell n-s_\ell(n)/(\ell-1)$.
+\end{corollary}
+
+\begin{proof}
+By (b), $h$ is an integral series in $\mathcal U$, and by (c), $\mathcal U(\varpi z)=\varpi\mathcal Y(z)$
+is integral. So $h(\varpi z)$ is integral, $v([z^n]h)\ge-n\rho_\ell$, and
+$h^{(n)}(0)=n!\,[z^n]h$. Finish with Lemma~\ref{lem:legendre}(a).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}]
+The lower bound is Corollary~\ref{cor:katz}. Take $h=\mathcal U$, which lies in $\cO[[\rmy]]$ by (b).
+By (c), $[z^n]\mathcal Y$ is a unit for $n=q_\ell^j$, and $[z^n]\mathcal Y=\varpi^{n-1}[z^n]\mathcal U$.
+So $v([z^n]\mathcal U)=-(n-1)\rho_\ell$ and
+$v(\mathcal U^{(n)}(0))=v(n!)-(n-1)\rho_\ell=\gamma_\ell n-s_\ell(n)/(\ell-1)+\rho_\ell$. For
+$n=q_\ell^j$, $s_\ell(n)=1$.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:C} shows that $\lim_jv(\mathcal U^{(q_\ell^j)}(0))/q_\ell^j=\gamma_\ell$, so
+Katz's rate, and with it the constant of Theorem~\ref{thm:B} in one variable, cannot be improved.
+\end{remark}
+
+%======================================================================
+\section{One curve: the coupling normal form}\label{sec:onecurve}
+
+Theorem~\ref{thm:A}(a) is the Lean theorem \texttt{New.CMLattice.exists\_exponent\_tsum}. We give its
+proof in four steps. Steps~1--2 use, besides Hypothesis~\ref{hyp:curve}, two properties of CM theta
+functions that the Lean development also establishes:
+\begin{enumerate}[label=(\roman*)]
+\item for $\alpha\in\cO_K$, $\theta(\alpha z)/\theta(z)^{\alpha\bar\alpha}$ lies in $\cO[[\rmy]]$, and for
+$\alpha=\pi_\ell$ it is an even elliptic function, a polynomial $R(\rmx)$ with integral coefficients and
+$2\deg R<q_\ell$; and
+\item the coefficients of $g=-\log\theta$ are controlled by $g''=g''(0)+\rmx$.
+\end{enumerate}
+Steps~3--4 are formal consequences of Hypothesis~\ref{hyp:curve}(c).
+
+\emph{Step 1: Frobenius congruence.} By (i), $\theta(\pi_\ell z)=\theta(z)^{q_\ell}R(\rmx)$. The low-degree coefficients of
+$\log R=q_\ell g(z)-g(\pi_\ell z)$ are $(q_\ell-\pi_\ell^n)g_n$. Since $\pi_\ell^2\mid q_\ell-\pi_\ell^n$
+for $n\ge2$, and $\pi_\ell g_n$ is integral for $n<q_\ell$ by (ii) (as $v(n(n-1))\le v(\pi_\ell)$ there),
+these are divisible by $\pi_\ell$. This forces $R\equiv1\bmod\pi_\ell$, i.e.
+$\theta(\pi_\ell z)=\theta(z)^{q_\ell}(1+\pi_\ell H)$ with $H\in\cO[[\rmy]]$.
+
+\emph{Step 2: averaging.} Let $g^\flat$ be the part of $g$ in degrees $\equiv\ell+1\bmod q_\ell-1$.
+Then $\exp(g^\flat-g)\in\cO[[\rmy]]$. Since $\ell\nmid q_\ell-1$, it suffices to treat the
+$(q_\ell-1)$-th power, which is $\prod_{\zeta'}\exp(\zeta'^{-\ell-1}g(\zeta'z)-g(z))$ over
+$\zeta'^{q_\ell-1}=1$. Each factor is a limit of the series
+$\theta(\alpha z)/\theta(z)^{\alpha\bar\alpha}\in\cO[[\rmy]]$ along
+$\alpha=\alpha_0^{q_\ell^n}$, where $\alpha_0\in\cO_K$ lifts $\zeta'^{-1}$; here one uses
+$\bar\alpha_0\equiv\alpha_0^\ell\bmod\pi_\ell$, the closedness of $\cO[[\rmy]]$, and the substitution
+$z\mapsto\zeta'z$. Hence $\theta(\varpi z)=\mathcal W\exp(c_\varpi\Xi_1)$ with
+$\mathcal W=\exp(g^\flat-g)(\varpi z)$ integral (Corollary~\ref{cor:katz}) and
+$\Xi_1=-g^\flat(\varpi z)/c_\varpi$.
+
+\emph{Step 3: a functional equation.} Step~1 for $g^\flat$, at $\varpi z$, gives
+$(1-\pi_\ell^n/q_\ell)[z^n]\Xi_1\equiv\lambda[z^n]\mathcal Y^{i_0}$ for some $\lambda\in\cO$, with
+$i_0=\ell+1$ if $\ell$ is inert and $i_0=2$ if $\ell=d$. As $\Xi_1$ has no terms below degree $i_0$
+and $\pi_\ell^n/q_\ell\equiv0$ for $n>2$,
+\[
+\Xi_1\equiv\lambda\,\mathcal Y^{\ell+1}\ (\ell\text{ inert}),\qquad
+\Xi_1\equiv\lambda\bigl(\mathcal Y^2-z^2/2\bigr)\ (\ell=d)\pmod{\pi_\ell}.
+\]
+
+\emph{Step 4: solution.} For inert $\ell$, Hypothesis~\ref{hyp:curve}(c) gives
+$\mathcal Y\equiv\sum_jz^{\ell^{2j}}$, so $\mathcal Y^\ell\equiv\sum_jz^{\ell^{2j+1}}$, and by
+Lemma~\ref{lem:parity} below,
+\[
+\mathcal Y^{\ell}\mathcal Y\equiv\sum_{e\ \mathrm{odd}}\ \sum_{j\ge0}\bigl(z^{\ell^e}z\bigr)^{\ell^j}\pmod{\pi_\ell}.
+\]
+For $\ell=d$, $\mathcal Y^2\equiv\sum_j(z^2)^{d^j}+2\sum_{e\ge1,j}(z^{d^e}z)^{d^j}$. That $\lambda$ is
+a unit for inert $\ell$ comes from the recursion
+$(4n+6)h_{n+2}+(n+1)a_1^2h_{n+1}+(4n+2)h_n\equiv0$ for $h_n=[z^{\ell-1}]\rmx^n$, which leads from
+$h_1$ to $h_{(\ell-1)/2}=1$.
+
+\begin{lemma}[Parity pairing]\label{lem:parity}
+For indeterminates $x_0,x_1,\dots$,
+$\bigl(\sum_{i\ \mathrm{odd}}x_i\bigr)\bigl(\sum_{i\ \mathrm{even}}x_i\bigr)=\sum_{e\ge1\ \mathrm{odd}}\sum_{j\ge0}x_jx_{j+e}$.
+\end{lemma}
+\begin{proof}
+A product $x_ix_{i'}$ with $i$ odd and $i'$ even corresponds to the unordered pair $\{i,i'\}$ of
+opposite parity. Such a pair is $\{j,j+e\}$ for exactly one $j\ge0$ (the smaller index) and one odd
+$e$ (the difference). With $x_i=z^{\ell^i}$, $x_jx_{j+e}=(z\cdot z^{\ell^e})^{\ell^j}$.
+\end{proof}
+
+\begin{remark}
+Step~4 is where supersingularity enters: $\mathcal Y\equiv\sum_jz^{\ell^{2j}}$ is the special
+Lubin--Tate series of height two, and the parity pairing turns its product with its Frobenius twist
+into couplings with odd $e$.
+\end{remark}
+
+%======================================================================
+\section{Many variables}\label{sec:many}
+
+\subsection{Frobenius on the CM type}
+
+\begin{lemma}[Partners]\label{lem:partner}
+Let $\chiK(\ell)\ne1$, $\ell\nmid N$, $e\in I_\ell^\circ$, $\tau\in\Phi$ and $\tau'=-\ell^e\tau$. Then
+\[
+\tau(w)^{\ell^e}\equiv\overline{\tau'(w)}\pmod{\pi_\ell}\quad(w\in\cO_E),\qquad
+\overline{\tau(w)}^{\,\ell^e}\equiv\tau'(w)\quad(w\in E\text{ integral above }\ell).
+\]
+\end{lemma}
+
+\begin{proof}
+As $d\nmid N$, $\cO_E=\Z[\beta_K,\zeta]$ with $\beta_K=\frac{1+\sqrt{-d}}2$. Both
+$w\mapsto\tau(w)^{\ell^e}$ and $w\mapsto\overline{\tau'(w)}$ are ring homomorphisms
+$\cO_E\to\cO/\pi_\ell$, so it suffices to compare them on $\zeta$ and $\sqrt{-d}$. On $\zeta$:
+$\tau'(\zeta)=\tau(\zeta)^{-\ell^e}$, whose complex conjugate is $\tau(\zeta)^{\ell^e}$. On
+$\sqrt{-d}$: $\tau'$ agrees with $\tau$ on $K$, so the right side is $-\tau(\sqrt{-d})$. For inert
+(hence odd) $\ell$ and odd $e$, Euler's criterion gives
+$(\sqrt{-d})^{\ell^e}\equiv\chiK(\ell)^e\sqrt{-d}=-\sqrt{-d}$. For $\ell=d$ both sides are
+$\equiv0\bmod\sqrt{-d}$. For $w=w_0/m$ with $w_0\in\cO_E$ and $\ell\nmid m$, use
+$m^{\ell^e}\equiv m$, and take complex conjugates.
+\end{proof}
+
+So the $\ell^e$-th power at $\tau$ is complex conjugation at the partner.
+
+\subsection{Resolutions of the identity}
+
+\begin{definition}\label{def:resolution}
+For $u\in E^n$ and $z=(z_{\tau,i})\in\C^{\Phi\times n}$ put
+$u^\dagger z=\sum_{\tau,i}\overline{\tau(u_i)}\,z_{\tau,i}$. A \emph{resolution of the identity} of
+$E^n$ is a finite family $(u_j,c_j)$ with $u_j\in E^n$ and $c_j\in\Z_{>0}$ such that
+\[
+\sum_jc_j\,\tau(u_{j,i})\,\overline{\sigma(u_{j,i'})}=[\tau=\sigma]\,[i=i']\qquad(\tau,\sigma\in\Phi).
+\]
+\end{definition}
+
+\begin{example}\label{ex:resolution}
+The vectors $u=\zeta^ke_i/N$ ($k\bmod N$, $e_i$ a basis vector), each with multiplicity $N$, form a
+resolution, because $\sum_{k\bmod N}(\tau(\zeta)\overline{\sigma(\zeta)})^k=N[\tau=\sigma]$. They are
+integral above every $\ell\nmid N$.
+\end{example}
+
+\subsection{The normal form for theta products}
+
+\begin{lemma}\label{lem:nf}
+\begin{enumerate}[label=(\alph*)]
+\item Let $F$ have the normal form. Let $Z$ be a tuple of integral series without constant terms,
+such that $\pi_\ell\mid\Gamma_e(Z)$ for every $e\in I_\ell^\circ$ with $\ell^e\le B$. Then
+$F(\varpi Z)$ is integral in all degrees $\le B$.
+\item $F$ has the normal form as soon as $F(\varpi z)=\mathcal W\exp(c_\varpi\Xi')$ with
+$\mathcal W,\Xi'$ integral, $\Xi'(0)=0$ and $\Xi'\equiv\Xi\bmod\pi_\ell$ for some $\Xi$ as in
+Definition~\ref{def:nf}.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Split $\Xi(Z)=A+H$, where $A$ collects the terms with $\ell^e\le B$. Each
+$\Gamma_e(Z)^{\ell^j}$ in $A$ is divisible by $\pi_\ell$, so $A=\pi_\ell G$ with $G$ integral and
+$G(0)=0$, and $\exp(c_\varpi A)$ is integral by Lemma~\ref{lem:legendre}(b),(c). Every term of $H$
+has degree $\ge\ell^e+1>B$, so $\exp(c_\varpi H)\equiv1$ in degrees $\le B$. Multiply by the integral
+series $\mathcal W(Z)$. (b) $\exp(c_\varpi(\Xi'-\Xi))$ is integral by Lemma~\ref{lem:legendre}(b),(c);
+absorb it into $\mathcal W$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}(b)]
+Put $L_j=u_j^\dagger z$, a linear form with integral coefficients. By part~(a),
+\[
+\prod_j\theta(\varpi L_j)^{c_j}=\prod_j\mathcal W(L_j)^{c_j}\exp\Bigl(c_\varpi\sum_jc_j\Xi(L_j)\Bigr).
+\]
+By Lemma~\ref{lem:partner} and the additivity of $\ell^e$-th powers modulo $\ell$,
+$L_j^{\ell^e}\equiv\sum_{\tau,i}\tau'(u_{j,i})z_{\tau,i}^{\ell^e}$ with $\tau'=-\ell^e\tau$. The
+resolution identity, with $\tau'$ in place of $\tau$, gives
+\[
+\sum_jc_jL_j^{\ell^e}L_j\equiv\sum_{\tau,i}\sum_{\sigma,i'}z_{\tau,i}^{\ell^e}z_{\sigma,i'}
+\sum_jc_j\tau'(u_{j,i})\overline{\sigma(u_{j,i'})}=\sum_{\tau,i}z_{\tau,i}^{\ell^e}z_{\tau',i}=\Gamma_e
+\pmod{\pi_\ell}.
+\]
+Since $c_j^{\ell^{j'}}\equiv c_j\bmod\ell$, also $\sum_jc_j(L_j^{\ell^e}L_j)^{\ell^{j'}}\equiv\Gamma_e^{\ell^{j'}}$.
+So $\sum_jc_j\Xi(L_j)\equiv\sum_{e,j'}\lambda_{ej'}\Gamma_e^{\ell^{j'}}$. Finally
+$H(\varpi z)$ is integral by Corollary~\ref{cor:katz}. Apply Lemma~\ref{lem:nf}(b).
+\end{proof}
+
+%======================================================================
+\section{The count}\label{sec:count}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+Write $\tau'=-\ell^e\tau$ and $\pair{\beta,\beta'}_e=\sum_\psi\beta_\psi^{\ell^e}\beta'_\psi$ for
+$\beta,\beta'\in\cO^n$.
+
+\emph{Step 1: new directions.} For each pair $(\tau,e)$ with $e\in I_\ell^\circ$ and $\ell^e\le B$ we
+want $\pi_\ell\mid\pair{\beta_\tau,\beta_{\tau'}}_e$, with $\beta_\tau=u_\tau\xi_\tau$ and scalars
+$u_\tau\in\cO$ still to be chosen. There are two ways:
+\begin{itemize}
+\item multiply $\beta_\tau$ by $\pi_\ell^{1/\ell^e}$ (any root in $\cO$). This multiplies the pairing
+by $\pi_\ell$, and costs $v(\pi_\ell)a_\tau/\ell^e$ over the $a_\tau$ factors at $\tau$;
+\item multiply $\beta_{\tau'}$ by $\pi_\ell$. This costs $v(\pi_\ell)a_{\tau'}$.
+\end{itemize}
+Choose the cheaper option for each pair, and let $u_\tau$ be the product of all factors chosen at
+$\tau$. Further factors only raise valuations, so every pairing stays divisible by $\pi_\ell$, and
+\[
+\sum_\tau a_\tau v(u_\tau)\le v(\pi_\ell)\sum_{e\in I_\ell^\circ,\ \ell^e\le B}\ \sum_\tau
+\min\Bigl(\frac{a_\tau}{\ell^e},a_{\tau'}\Bigr).
+\]
+
+\emph{Step 2: substitution.} Substitute $z_{\tau,j,\psi}=\beta_{\tau,\psi}\tilde z_{\tau,j}$, which
+uses at most $fn'$ new variables $\tilde z$. Then, exactly,
+\[
+\Gamma_e\bigl(z(\tilde z)\bigr)=\sum_{\tau,j}\pair{\beta_\tau,\beta_{\tau'}}_e\,\tilde z_{\tau,j}^{\ell^e}\tilde z_{\tau',j},
+\]
+which is divisible by $\pi_\ell$ whenever $\ell^e\le B$. By Lemma~\ref{lem:nf}(a),
+$G(\tilde z)=F(\varpi z(\tilde z))$ is integral in all degrees $\le B$.
+
+\emph{Step 3: chain rule.} Since
+$\partial G/\partial\tilde z_{\tau,j}=\varpi u_\tau\bigl(\sum_\psi\xi_{\tau,\psi}\partial F/\partial z_{\tau,j,\psi}\bigr)(\varpi z(\tilde z))$,
+the monomial operator $\partial^{\mathbf k}$ that has one $\partial/\partial\tilde z_{\tau,j}$ for each
+factor of $P$ satisfies
+\[
+(\partial^{\mathbf k}G)(0)=\varpi^B\prod_\tau u_\tau^{a_\tau}\cdot(P(\partial)F)(0).
+\]
+
+\emph{Step 4: Legendre.} $(\partial^{\mathbf k}G)(0)=\mathbf k!\,[\tilde z^{\mathbf k}]G$ with
+$[\tilde z^{\mathbf k}]G$ integral. With at most $fn'$ variables, Lemma~\ref{lem:legendre}(a) gives
+$v(\mathbf k!)\ge B/(\ell-1)-fn'(1+\log_\ell\max(B,1))$. Hence
+\[
+v\bigl((P(\partial)F)(0)\bigr)\ge\gamma_\ell B-v(\pi_\ell)\sum_{\ell^e\le B}\sum_\tau
+\min\Bigl(\frac{a_\tau}{\ell^e},a_{\tau'}\Bigr)-fn'\bigl(1+\log_\ell\max(B,1)\bigr).
+\]
+
+\emph{Conclusion.} Write $\gamma_\ell B=v(\pi_\ell)\sum_{e\in I_\ell}\sum_\tau a_\tau\ell^{-e}$. For
+$e\ge1$, $\frac{a_\tau}{\ell^e}-\min(\frac{a_\tau}{\ell^e},a_{\tau'})=(\frac{a_\tau}{\ell^e}-a_{\tau'})_+$,
+and the $e$ with $\ell^e>B$ were not charged at all. The term $e=0$ occurs only for $\ell=d$, has no
+counterpart in $\gamma_\ell$, and contributes $-\tfrac12\sum_\tau\min(a_\tau,a_{-\tau})$.
+\end{proof}
+
+\begin{remark}[Products of minors]
+The Lean development proves the analogue for products of minors: Young-type diagrams with columns
+of heights $h<n'$ at each place, a predicted divisibility with deduction terms for columns of each
+height, and loss $fn'^3(1+\log_\ell\max(B,1))$. Step~1 then chooses $h$ directions per column by
+elimination. We do not need it here.
+\end{remark}
+
+\begin{corollary}\label{cor:theta}
+Under Hypothesis~\ref{hyp:curve}, the conclusion of Theorem~\ref{thm:B} holds for every product of
+theta functions along a resolution of the identity by vectors integral above $\ell$, times an
+integral series in the $\rmy(u_j^\dagger z)$.
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{thm:A}(b) and Theorem~\ref{thm:B}.
+\end{proof}
+
+%======================================================================
+\section{The prime sum}\label{sec:primesum}
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}]
+By Lemma~\ref{lem:local}, $\LK$ is supported on the powers $\ell^e$ of non-split primes with
+$e\in I_\ell$, where it equals $2v(\pi_\ell)\log\ell$. These prime powers are prime to $N$, since
+the primes dividing $N$ split. So
+\[
+\sfin(y,\tau)=\sum_\ell\sum_{e\in I_\ell}2v(\pi_\ell)\log\ell\Bigl(\frac y{\ell^e}-\kappa(-\ell^e\tau)\Bigr)_+
+=\sum_\ell2\log\ell\cdot s_\ell(y,\tau).
+\]
+If $a_{\tau'}=\kappa(\tau')$ at the partners, the $\tau$-term of $D_\ell(a)$ is
+$v(\pi_\ell)\sum_{e\in I_\ell}(a_\tau/\ell^e-\kappa(-\ell^e\tau))_+=s_\ell(a_\tau,\tau)$ for $\ell\ne d$.
+\end{proof}
+
+\begin{remark}
+Divisibility by $\ell^{D}$ saves $2D\log\ell$ in the logarithm of a squared absolute value. So for a
+jet of order $y$ at $\tau$ whose partners have orders $\kappa$, the total saving guaranteed by
+Corollary~\ref{cor:theta} over all primes $\ell\ne d$ is $\sfin(y,\tau)$ minus the error terms. As
+$\kappa\to0$, $\sfin(y,\tau)/y$ tends to the divergent sum $\sum_n\LK(n)/n$. Large partner orders cut
+it off at $n\approx y/\kappa$.
+\end{remark}
+
+%======================================================================
+\section{Numerical verification}\label{sec:numerics}
+
+The scripts are in \texttt{verification/} of the repository. They are plain Python~3 with exact
+rational arithmetic.
+
+\subsection*{\texttt{check\_identities.py}}
+Exact checks of Lemma~\ref{lem:legendre}, for $d\in\{7,23,31\}$, all non-split $\ell<60$ and
+$n<2000$; Lemma~\ref{lem:local}, for $d\le71$ and $\ell<80$; Lemma~\ref{lem:parity}; and
+Example~\ref{ex:resolution}. Lemma~\ref{lem:partner} is checked in
+$\Z[x,s]/(\Phi_N(x),s^2-s+\frac{1+d}4)$ modulo $\ell$ (or modulo $\sqrt{-d}$ for $\ell=d$), on random
+elements, for $(N,d)\in\{(8,7),(5,7),(12,7),(8,23),(16,7)\}$ and $\ell\in\{3,5,7,13,23\}$; that is
+234 checks. Theorem~\ref{thm:D} is checked for random weights $\kappa$.
+
+\subsection*{\texttt{check\_count.py}}
+Series in normal form are built in $\Q(\varpi)$, $\varpi^M=\ell$, with
+$M=(q_\ell-1)/v(\pi_\ell)$, so that $v(\varpi)=\rho_\ell$ exactly. In this field
+$c_\varpi\Gamma_e^{\ell^j}(w/\varpi)$ has an explicit coefficient. Every jet along coordinate
+directions on an orbit of places under the partner maps is computed exactly, and the bound of
+Theorem~\ref{thm:B} is checked with the loss counted over the variables used (a stronger test).
+Random integer coupling coefficients play the role of the pairings $\pair{\xi_\tau,\xi_{\tau'}}_e$, and
+an integral factor $\mathcal W=\prod_\tau(1-z_\tau)^{-1}$ makes all jets non-zero.
+
+\begin{center}
+\small
+\begin{tabular}{lllrrr}
+\toprule
+$(N,d,\ell)$ & $\Xi$ & $\mathcal W$, directions & $B\le$ & jets & largest $D-v$ (allowed)\\
+\midrule
+$(8,7,3)$ & $\Gamma_1+\Gamma_3$ & yes & 60 & 1890 & 3.500 (9.228)\\
+$(8,7,5)$ & $\Gamma_1$ & yes & 30 & 495 & 2.000 (5.949)\\
+$(8,7,7)$ & $\Gamma_0+\Gamma_1$ & yes & 24 & 324 & 0.562 (3.842)\\
+$(8,7,3)$ & $\Gamma_1$ & no & 48 & 90 & 0.000 (4.524)\\
+$(8,7,3)$ & $\Gamma_1+2\Gamma_1^3+\Gamma_3$ & no & 40 & 83 & 0.000 (4.524)\\
+$(8,7,5)$ & $\Gamma_1$ & no & 40 & 27 & 0.000 (4.227)\\
+$(16,7,3)$ & $\Gamma_1$ & no & 16 & 69 & 1.567 (14.095)\\
+$(8,7,7)$ & $\Gamma_0+\Gamma_1$ & no & 40 & 110 & 0.417 (5.791)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent The bound holds in every case. The largest shortfall in the first row,
+$3.5$ at $a=(0,53)$, is exactly the Legendre deficit $s_3(53)/2=7/2$ of Lemma~\ref{lem:legendre}(a).
+The logarithmic loss is genuinely needed, and the digit sum is what it pays for.
+
+\subsection*{\texttt{check\_katz\_rate.py}}
+For $y^2=x^3-x$ (CM by $\Z[i]$) at $\ell=3,7,11$, and for $y^2+xy=x^3-x^2-2x-1$ (conductor $49$, CM by
+$\Z[\frac{1+\sqrt{-7}}2]$) at $\ell=3,5$, the script first checks supersingularity ($a_\ell=0$ by
+point counting). It then computes the formal exponential $t=\exp_F(z)$, $t=-x/y$, to degree $90$, and
+checks
+\[
+v_\ell([z^n]t)\ge-\frac{n-1}{\ell^2-1}\quad(n\le90),\qquad
+v_\ell([z^n]t)=-\frac{n-1}{\ell^2-1}\quad(n=\ell^{2j}\le90).
+\]
+This is the Lubin--Tate behaviour that Hypothesis~\ref{hyp:curve} encodes, and the mechanism of
+Theorem~\ref{thm:C}. Observed: $v=0,-1,-10$ at $n=1,9,81$ for $\ell=3$ on both curves; $v=-1$ at
+$n=49$ ($\ell=7$) and at $n=25$ ($\ell=5$). The second curve has CM by $\Q(\sqrt{-7})$, the field of
+the setting with $d=7$.
+
+%======================================================================
+\section{Open points}
+\begin{enumerate}
+\item Hypothesis~\ref{hyp:curve}, and properties (i)--(ii) of Section~\ref{sec:onecurve}, are proved in
+the Lean development. They should be derived in the text from Lubin--Tate theory and the classical
+theory of the sigma function, with an explicit description of which CM lattices satisfy them.
+\item Steps~1--4 of Section~\ref{sec:onecurve} are machine-checked but given here in outline. A full
+human proof should be written, in particular for the limits in Step~2 and the recursion in Step~4.
+\item The hypothesis $d\equiv7\bmod8$ comes from the model with a rational $2$-torsion point and
+$2$ split. It should be removable.
+\item Theorem~\ref{thm:B} for products of minors, and a many-variable sharpness statement, are in the
+Lean development and could be added.
+\item A systematic comparison with Katz~\cite{katz}, Bannai--Kobayashi~\cite{bk}, Guerzhoy~\cite{guerzhoy},
+Larson--Smith~\cite{ls} and the literature on Hurwitz-type numbers at supersingular primes is needed
+before claiming novelty.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\bibitem{bk} K.~Bannai and S.~Kobayashi, \emph{Algebraic theta functions and the $p$-adic
+interpolation of Eisenstein--Kronecker numbers}, Duke Math.\ J.\ \textbf{153} (2010); arXiv:math/0610163.
+\bibitem{guerzhoy} P.~Guerzhoy, \emph{The Ramanujan differential operator, a certain CM elliptic curve
+and Kummer congruences}, Compositio Math.\ \textbf{141} (2005), 583--590.
+\bibitem{katz} N.~M.~Katz, \emph{Divisibilities, congruences, and Cartier duality}, J.\ Fac.\ Sci.\ Univ.\
+Tokyo \textbf{28} (1981).
+\bibitem{ls} H.~Larson and G.~Smith, \emph{Congruence properties of Taylor coefficients of modular
+forms}, arXiv:1406.2999.
+\bibitem{lubintate} J.~Lubin and J.~Tate, \emph{Formal complex multiplication in local fields}, Ann.\
+of Math.\ \textbf{81} (1965), 380--387.
+\bibitem{lean} \texttt{lsernau/grh-lean}, folder \texttt{grh/src/New/Derivatives} and
+\texttt{grh/src/Lib/CM}; exposition in \texttt{gmailbob/verify-RH-Lean}, \texttt{paper/GRH-reading.pdf},
+Section~6.
+\end{thebibliography}
+
+\end{document}

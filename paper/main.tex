@@ -9,7 +9,7 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
-\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newtheorem{fact}[theorem]{Fact}
 \newtheorem{mainthm}{Theorem}
 \renewcommand{\themainthm}{\Alph{mainthm}}
 \theoremstyle{definition}
@@ -22,6 +22,7 @@
 \newcommand{\Q}{\mathbb{Q}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathbb{F}}
 \newcommand{\cO}{\mathcal{O}}
 \newcommand{\Cl}{\mathbb{C}_\ell}
 \newcommand{\chiK}{\chi_K}
@@ -52,9 +53,10 @@ series of this shape has Taylor coefficients along products of linear forms divi
 power of $\ell$, the \emph{predicted divisibility}, up to a loss logarithmic in the degree; that the
 one-variable rate $\gamma_\ell=\ell/(\ell^2-1)$ is attained; and that the predicted divisibility,
 weighted by $2\log\ell$ and summed over $\ell$, is the prime sum
-$\sum_n\Lambda(n)(1-\chiK(n))\bigl(y/n-\kappa\bigr)_+$. Every elementary identity and both main
-inequalities are checked by exact computation, and the formal-group input is checked on two CM
-curves.
+$\sum_n\Lambda(n)(1-\chiK(n))\bigl(y/n-\kappa\bigr)_+$. The proofs use only classical facts about the
+sigma function and Lubin--Tate theory. Every step is also checked by exact computation, including the
+normal form itself on an explicit lattice with CM by $\Z[\frac{1+\sqrt{-7}}2]$ that is good at every odd
+prime.
 \end{abstract}
 
 \maketitle
@@ -155,7 +157,8 @@ Theorem~\ref{thm:B} is unconditional. It applies to theta functions through the 
 
 \setcounter{mainthm}{0}
 \begin{mainthm}[Theta products]\label{thm:A}
-Let $C$ be a CM lattice satisfying Hypothesis~\ref{hyp:curve}, and $\chiK(\ell)\ne1$.
+Let $(\Lambda,t_0)$ be a normalised CM lattice good at $\ell$ (Definition~\ref{def:good}), with
+$\ell$ odd and $\chiK(\ell)\ne1$, and let $\theta$ be its theta function (Section~\ref{sec:curve}).
 \begin{enumerate}[label=(\alph*)]
 \item There are $\varpi$ with $v(\varpi)=\rho_\ell$, integral $\mathcal W,\Xi$ with $\Xi(0)=0$, and
 $\lambda_{ej}\in\cO$, the $\lambda_{e0}$ units if $\ell$ is inert, with
@@ -169,12 +172,14 @@ series $\prod_j\theta(u_j^\dagger z)^{c_j}\cdot H$ has the normal form.
 \end{enumerate}
 \end{mainthm}
 
-Part~(b) is deduced from part~(a) in Section~\ref{sec:many}. Part~(a) is machine-checked in Lean
-(Section~\ref{sec:onecurve} gives the argument and says what is taken from the formal proof).
+Part~(a) is proved in Section~\ref{sec:onecurve} and part~(b) in Section~\ref{sec:many}. The proof
+uses only classical facts about the Weierstrass sigma function (Fact~\ref{fact:Theta}) and Lubin--Tate
+theory (Fact~\ref{fact:LT}). Example~\ref{ex:d7} gives an explicit lattice, for $d=7$, that is good at
+every odd prime.
 
 \setcounter{mainthm}{2}
 \begin{mainthm}[The rate is attained]\label{thm:C}
-Under Hypothesis~\ref{hyp:curve}, every $h\in\cO[[\rmy]]$ has
+For a normalised CM lattice good at $\ell$, every $h\in\cO[[\rmy]]$ has
 $v(h^{(n)}(0))\ge\gamma_\ell n-s_\ell(n)/(\ell-1)$ for all $n$, and some $h\in\cO[[\rmy]]$ has
 \[
 v\bigl(h^{(n)}(0)\bigr)=\gamma_\ell\,n-\frac1{\ell-1}+\rho_\ell\qquad\text{for every }n=q_\ell^j,\ j\ge0.
@@ -198,10 +203,11 @@ norms), is a weighted sum over the primes that do not split in $K$. Without part
 the local identity $2\gamma_\ell\log\ell=\sum_{e\ge1}\LK(\ell^e)\ell^{-e}$.
 
 \subsection{Verification}
-The repository of this paper contains three scripts (Section~\ref{sec:numerics}). They check every
-elementary identity exactly, test Theorem~\ref{thm:B} on series in normal form in five
-configurations, and test the Lubin--Tate input behind Theorem~\ref{thm:C} on the CM curves
-$y^2=x^3-x$ and $y^2+xy=x^3-x^2-2x-1$.
+The repository of this paper contains five scripts (Section~\ref{sec:numerics}). They check every
+elementary identity exactly; test Theorem~\ref{thm:B} on series in normal form in eight
+configurations; test the Lubin--Tate behaviour behind Theorem~\ref{thm:C} on the CM curves
+$y^2=x^3-x$ and $y^2+xy=x^3-x^2-2x-1$; and test Theorem~\ref{thm:A}(a) and each step of its proof on
+the explicit lattice of Example~\ref{ex:d7}, at $\ell=3,5,7$.
 
 \subsection{Provenance}
 The results come from one part of a Lean~4 development (\texttt{lsernau/grh-lean}, folder
@@ -209,9 +215,10 @@ The results come from one part of a Lean~4 development (\texttt{lsernau/grh-lean
 documents say the Lean text was written by Claude (Anthropic). An exposition is in
 \emph{GRH-reading.pdf} (\texttt{gmailbob/verify-RH-Lean}, Section~6). The present text was written
 with Claude. Theorem~\ref{thm:B} is proved here in a self-contained form for rows, with a smaller loss
-than the Lean statement. Theorems~\ref{thm:C} and~\ref{thm:D} and Theorem~\ref{thm:A}(b) are proved
-here in full. Theorem~\ref{thm:A}(a) is taken from the Lean development, with the argument given in
-outline. Authorship and credit must be settled before submission.
+than the Lean statement. All four theorems are proved here in full, from classical facts about the
+sigma function and Lubin--Tate theory; the formal-group statements that the Lean development takes as
+background are derived (Proposition~\ref{prop:fg}). Authorship and credit must be settled before
+submission.
 
 %======================================================================
 \section{Arithmetic preliminaries}
@@ -250,111 +257,312 @@ $\log d\sum_{e\ge1}d^{-e}=\log d/(d-1)$.
 %======================================================================
 \section{The CM curve and its formal group}\label{sec:curve}
 
-A \emph{CM lattice} is a lattice $\Lambda\subset\C$ stable under $\cO_K$, with a point $t_0$ of order
-two such that $\wp''(t_0)=2$. Its \emph{theta function} $\theta$ is the translate by $t_0$ of the
-Weierstrass sigma function, twisted to a theta function and normalised by $\theta(0)=1$. Put
-$g=-\log\theta$ and
+\subsection{Normalised CM lattices}
+Let $\Lambda\subset\C$ be a lattice with $\cO_K\Lambda=\Lambda$, and let $t_0\in\frac12\Lambda\setminus\Lambda$
+be a point of order two. Scaling $\Lambda$, we may and do assume $\wp''(t_0)=2$; we call
+$(\Lambda,t_0)$ a \emph{normalised CM lattice}. Let
 \[
-\rmx=\wp(z+t_0)-\wp(t_0)=z^2+\cdots,\qquad\rmy=\tfrac12\bigl(\wp'(z+t_0)-a_1\rmx\bigr)=z+\cdots .
+s_2(\Lambda)=\lim_{s\to0^+}\sum_{0\ne\omega\in\Lambda}\omega^{-2}\abs\omega^{-2s},\qquad
+\Theta(w)=e^{-s_2(\Lambda)w^2/2}\sigma(w),
 \]
-With $e_1=\wp(t_0)$, one has $(e_1-e_2)(e_1-e_3)=\tfrac12\wp''(t_0)=1$ and
-$(\wp'/2)^2=\rmx(\rmx^2+3e_1\rmx+1)$. So with $a_1^2=12e_1$ the curve is
-$\rmy^2+a_1\rmx\rmy=\rmx^3+\rmx$. Taylor series at $0$ are read in $\Cl$ through a fixed isomorphism
-$\iota\colon\C\cong\Cl$, and $\cO[[\rmy]]$ denotes the integral power series in $\rmy$, viewed as
-series in $z$.
+with $\sigma$ the Weierstrass sigma function of $\Lambda$. The \emph{theta function} of $(\Lambda,t_0)$ is
+\[
+\theta(z)=e^{-\kappa z}\,\frac{\Theta(z+t_0)}{\Theta(t_0)},\qquad\kappa=\frac{\Theta'(t_0)}{\Theta(t_0)},
+\]
+and we put $g=-\log\theta$, $e_1=\wp(t_0)$, $c=e_1+s_2(\Lambda)$ and
+\[
+\rmx(z)=\wp(z+t_0)-e_1=z^2+\cdots,\qquad \rmy(z)=\tfrac12\bigl(\wp'(z+t_0)-a_1\rmx(z)\bigr)=z+\cdots,
+\qquad a_1^2=12e_1 .
+\]
 
-\begin{hypothesis}[The formal group]\label{hyp:curve}
-Let $\chiK(\ell)\ne1$. The CM lattice $C$ satisfies:
+We use two classical facts about $\Theta$ (see de Shalit~\cite[Ch.~II, \S2]{deshalit}).
+
+\begin{fact}\label{fact:Theta}
+Let $A(\Lambda)$ be the covolume of $\Lambda$ divided by $\pi$.
+\begin{enumerate}[label=(\alph*)]
+\item For $\omega\in\Lambda$, $\Theta(w+\omega)=\pm\exp\bigl(\bar\omega(w+\omega/2)/A(\Lambda)\bigr)\Theta(w)$.
+\item For $\alpha\in\cO_K$, $\bigl(\Theta(\alpha w)/\Theta(w)^{\alpha\bar\alpha}\bigr)^{12}$ is an elliptic
+function for $\Lambda$.
+\end{enumerate}
+\end{fact}
+
+\begin{lemma}\label{lem:model}
+\begin{enumerate}[label=(\alph*)]
+\item $\theta$ is even, $\theta(0)=1$, and $g''=\rmx+c$.
+\item $(e_1-e_2)(e_1-e_3)=1$, and $\rmy^2+a_1\rmx\rmy=\rmx^3+\rmx$. The point $z=0$ is the point
+$(0,0)$, a point of order two; the origin of the group law is $z=-t_0$, at $\rmx=\infty$.
+\item $\rmx'=2\rmy+a_1\rmx$, $\ \rmy'=3\rmx^2+1-a_1\rmy$, and $\rmx''=6\rmx^2+a_1^2\rmx+2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $\theta(0)=1$ by construction, and $-(\log\Theta)''=\wp+s_2$, so $g''=\wp(z+t_0)+s_2=\rmx+c$. As
+$\Theta$ is odd and $2t_0\in\Lambda$, Fact~\ref{fact:Theta}(a) with $\omega=2t_0$ and $w=z+t_0$ gives
+$\Theta(t_0-z)=\pm e^{-\bar\omega z/A}\Theta(z+t_0)$ (the factor $e^{\bar\omega(w-\omega/2)/A}$ has
+$w-\omega/2=z$). So $\log\theta(-z)-\log\theta(z)=-\bar\omega z/A+2\kappa z$, the constant
+vanishing at $z=0$. Differentiating $\log\Theta(t_0-z)$ at $0$ gives
+$-\kappa=-\bar\omega/A+\kappa$, so the difference is $0$.
+(b) With $f(X)=4X^3-g_2X-g_3$ we have $\wp''=f'(\wp)/2$, so
+$\wp''(t_0)=\frac12f'(e_1)=2(e_1-e_2)(e_1-e_3)$. Then
+$(\wp'/2)^2=(X-e_1)(X-e_2)(X-e_3)$ with $X=\rmx+e_1$ gives
+$(\wp'/2)^2=\rmx(\rmx^2+3e_1\rmx+1)$, since $e_1+e_2+e_3=0$. Substituting
+$\wp'=2\rmy+a_1\rmx$ and $a_1^2=12e_1$ gives the equation. (c) $\rmx'=\wp'(z+t_0)$; differentiate
+the equation of (b), and $\rmx''=\wp''(z+t_0)=6\wp^2-g_2/2$ rewritten in $\rmx$.
+\end{proof}
+
+\begin{definition}\label{def:good}
+Let $\ell$ be odd. A normalised CM lattice is \emph{good at $\ell$} if $a_1$ is integral at $\ell$ and
+$a_1^4-64$, the discriminant of the model of Lemma~\ref{lem:model}(b), is a unit at $\ell$. If $\ell=d$
+we also ask $v(c)\ge-\frac12$.
+\end{definition}
+
+\begin{example}\label{ex:d7}
+Let $d=7$, $\Lambda=\cO_K\Omega$ and $t_0=\Omega/2$. Then $a_1^4=63$ and $a_1^2=3\sqrt7$, and
+$c=2/\sqrt7$, for a suitable sign of $\sqrt7$. So $a_1$ is an algebraic integer, the discriminant is
+$-1$, and $v_7(c)=-\frac12$: the lattice is good at every odd prime $\ell$. The curve has
+$j=(a_1^4-48)^3/(a_1^4-64)=-3375$, the $j$-invariant of $\cO_K$. The values of $a_1^4$ and $c$ are
+computed numerically to $10^{-12}$ by \texttt{compute\_constants.py}, and $c$ is confirmed exactly by
+the sensitivity of the checks of Section~\ref{sec:numerics}, which fail for other values.
+\end{example}
+
+\subsection{The formal group}
+Let $\ell$ be odd with $\chiK(\ell)\ne1$, and let the lattice be good at $\ell$. Read Taylor series in
+$\Cl$ through $\iota$. The Weierstrass model of Lemma~\ref{lem:model}(b) is smooth over $\cO$, and
+$(0,0)$ is a point of order two of good reduction. Translating the group law by it, the formal group
+of the curve along the parameter $\rmy$ at $(0,0)$ is a formal group $\widehat F$ over $\cO$. Its
+logarithm is $z$, because $dz$ is the invariant differential. Write $\cO[[\rmy]]$ for the integral
+power series in $\rmy$, viewed as series in $z$. Let $K_\ell$ be the completion of $K$ at $\ell$, with
+ring of integers $\cO_{K_\ell}$ ($\Z_{\ell^2}$ if $\ell$ is inert, $\Z_d[\sqrt{-d}]$ if $\ell=d$).
+
+\begin{lemma}\label{lem:fg}
+\begin{enumerate}[label=(\alph*)]
+\item $\rmx\in\cO[[\rmy]]$, and $\cO[[\rmy]]$ is stable under $d/dz$.
+\item For $\beta\in\cO_{K_\ell}$ there is a unique $[\beta](\rmy)\in\cO[[\rmy]]$ with
+$z\circ[\beta]=\beta z$. So $h(\beta z)\in\cO[[\rmy]]$ for $h\in\cO[[\rmy]]$, and $\widehat F$ is a
+formal $\cO_{K_\ell}$-module.
+\item $[\pi_\ell](\rmy)\equiv u\,\rmy^{q_\ell}\bmod(\mathfrak m,\rmy^{q_\ell+1})$ with $u$ a unit:
+$\widehat F$ is a Lubin--Tate module for $K_\ell$.
+\item $\cO[[\rmy]]$ is closed under limits of the $z$-coefficients.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $\rmx=\rmy^2+a_1\rmx\rmy-\rmx^3$ determines $\rmx\in\Z[a_1][[\rmy]]$ recursively. By
+Lemma~\ref{lem:model}(c), $d/dz$ maps $\rmy$ to $3\rmx^2+1-a_1\rmy\in\cO[[\rmy]]$, and it is a
+derivation. (b) For $\beta\in\cO_K$, $z\mapsto\beta z$ is the endomorphism
+$P\mapsto\beta(P-P_0)+P_0$, $P_0=(0,0)$, which extends to the smooth model. It is given by an integral
+series in $\rmy$. For general $\beta$, take limits, using (d). (c) The curve has CM by $\cO_K$ and $\ell$
+does not split, so the reduction is supersingular (Deuring). $[\pi_\ell]$ reduces to an endomorphism of
+degree $q_\ell$ with trivial kernel on points, i.e.\ to a purely inseparable isogeny of degree
+$q_\ell$. (d) A series is in $\cO[[\rmy]]$ iff its coefficients in $\rmy$ are integral. Each
+$\rmy$-coefficient is a fixed finite linear combination of $z$-coefficients.
+\end{proof}
+
+\begin{fact}[Lubin--Tate, Hazewinkel]\label{fact:LT}
+Let $L(X)=\sum_{k\ge0}X^{q_\ell^k}/\pi_\ell^k$. Then $G(X,Y)=L^{-1}(L(X)+L(Y))$ is a formal group
+over $\cO_{K_\ell}$, and $[\zeta'](X)=\zeta'X$ for every root of unity $\zeta'$ of order dividing
+$q_\ell-1$~\cite[\S\S2--8]{hazewinkel}. Any Lubin--Tate module over $\cO$ for $K_\ell$ is isomorphic to
+$G$ over the completion of the maximal unramified extension, hence over
+$\cO$~\cite{lubintate}.
+\end{fact}
+
+\begin{proposition}[The formal group]\label{prop:fg}
+Let the lattice be good at $\ell$, with $\chiK(\ell)\ne1$, $\ell$ odd. Let $\mathcal U$ be the part of
+$\rmy$, as a series in $z$, in the degrees $\equiv1\bmod q_\ell-1$. Then:
 \begin{enumerate}[label=(\alph*)]
 \item $\cO[[\rmy]]$ contains $\rmx$ and is stable under $d/dz$;
-\item the part $\mathcal U$ of $\rmy$ in degrees $\equiv1\bmod q_\ell-1$ satisfies
-$\cO[[\mathcal U]]=\cO[[\rmy]]$;
-\item for some $\varpi$ with $v(\varpi)=\rho_\ell$, $\mathcal Y(z)=\mathcal U(\varpi z)/\varpi$ is integral
-and $\mathcal Y\equiv\sum_{j\ge0}z^{q_\ell^j}\pmod{\pi_\ell}$.
+\item $\mathcal U\in\cO[[\rmy]]$, $\mathcal U=\rmy+O(\rmy^2)$, so $\cO[[\mathcal U]]=\cO[[\rmy]]$, and
+$\mathcal U(z)=z+O(z^{q_\ell})$;
+\item for some $\varpi$ with $v(\varpi)=\rho_\ell$, $\mathcal Y(z)=\mathcal U(\varpi z)/\varpi$ is
+integral and $\mathcal Y\equiv\sum_{j\ge0}z^{q_\ell^j}\pmod{\pi_\ell}$.
 \end{enumerate}
-\end{hypothesis}
+\end{proposition}
 
-These statements are proved in the Lean development for the curve $\C/\Omega_0\cO_K$ of the
-original application (\texttt{Lib/CM/FormalGroup}), after Lubin--Tate~\cite{lubintate}. They are the
-Lubin--Tate description of the formal group of a supersingular CM curve. Part~(c) says that
-$\varpi^{-1}\exp_F(\varpi z)$ is congruent to the special Lubin--Tate series. Section~\ref{sec:numerics}
-checks the corresponding statement for the formal exponential of two CM curves at several inert
-primes.
+\begin{proof}
+Write $q=q_\ell$, $\pi=\pi_\ell$. (a) is Lemma~\ref{lem:fg}(a).
+(b) Let $\mu$ be the group of roots of unity of order dividing $q-1$ in $\cO_{K_\ell}$; $q-1$ is prime
+to $\ell$. Then $\mathcal U(z)=\frac1{q-1}\sum_{\zeta'\in\mu}\zeta'^{-1}\rmy(\zeta'z)$, and
+$\rmy(\zeta'z)=[\zeta'](\rmy)\in\cO[[\rmy]]$ by Lemma~\ref{lem:fg}(b). Its linear term is $\rmy$.
+Finally $\mathcal U(\zeta'z)=\zeta'\mathcal U(z)$, and $\mathcal U$ is $z$ plus terms of degree
+$\equiv1\bmod q-1$, the first possible one being $q$.
+(c) By Lemma~\ref{lem:fg}(c) and Fact~\ref{fact:LT} there is an isomorphism $\phi\colon G\to\widehat F$ over
+$\cO$. In the coordinate $\mathcal U$ it reads $\mathcal U=\psi(X)$ with $\psi\in\cO[[X]]$ and
+$z=c_0L(X)$, $c_0=\psi'(0)$ a unit. Both $\mathcal U$ and $X$ are $\mu$-equivariant, so
+$\psi(\zeta'X)=\zeta'\psi(X)$ and $\psi$ has only terms of degree $\equiv1\bmod q-1$. Choose $\varpi'$
+with $\varpi'^{q-1}=-\pi$ and put $\varpi=c_0\varpi'$, so $v(\varpi)=\rho_\ell$. Then
+\[
+\frac{L(\varpi'X)}{\varpi'}=\sum_{k\ge0}(-\pi)^{1+q+\dots+q^{k-1}}\pi^{-k}X^{q^k}\equiv X-X^q\pmod\pi ,
+\]
+because the exponent $1+q+\dots+q^{k-1}-k$ is $0$ for $k\le1$ and positive for $k\ge2$. So the
+inverse series $\mathcal Y_G(z)=L^{-1}(\varpi'z)/\varpi'$ is integral and satisfies
+$\mathcal Y_G-\mathcal Y_G^q\equiv z$. In characteristic $\ell$ the unique solution is
+$\sum_jz^{q^j}$, as $q$-th powers are additive. Finally
+\[
+\mathcal Y(z)=\frac{\mathcal U(\varpi z)}{\varpi}=\frac{\psi(\varpi'\mathcal Y_G(z))}{c_0\varpi'}
+=\mathcal Y_G+\sum_{k\ge q}\frac{\psi_k}{c_0}\varpi'^{\,k-1}\mathcal Y_G^k\equiv\mathcal Y_G\pmod\pi,
+\]
+since $k-1$ is a positive multiple of $q-1$ and $\varpi'^{\,q-1}=-\pi$.
+\end{proof}
 
 \begin{corollary}[Katz's rate]\label{cor:katz}
-Under Hypothesis~\ref{hyp:curve}, $h(\varpi z)$ is integral for every $h\in\cO[[\rmy]]$. Hence
-$v(h^{(n)}(0))\ge v(n!)-n\rho_\ell=\gamma_\ell n-s_\ell(n)/(\ell-1)$.
+Under the conclusions of Proposition~\ref{prop:fg}, $h(\varpi z)$ is integral for every $h\in\cO[[\rmy]]$. Hence
+$v(h^{(n)}(0))\ge v(n!)-n\rho_\ell=\gamma_\ell n-s_\ell(n)/(\ell-1)$. Moreover $[z^m]h\in\cO$ for
+$m<q_\ell$.
 \end{corollary}
 
 \begin{proof}
-By (b), $h$ is an integral series in $\mathcal U$, and by (c), $\mathcal U(\varpi z)=\varpi\mathcal Y(z)$
-is integral. So $h(\varpi z)$ is integral, $v([z^n]h)\ge-n\rho_\ell$, and
-$h^{(n)}(0)=n!\,[z^n]h$. Finish with Lemma~\ref{lem:legendre}(a).
+$h$ is an integral series in $\mathcal U$, and $\mathcal U(\varpi z)=\varpi\mathcal Y(z)$ is integral.
+So $h(\varpi z)$ is integral, $v([z^n]h)\ge-n\rho_\ell$, and $h^{(n)}(0)=n!\,[z^n]h$. Since
+$\mathcal U^i=z^i+O(z^{i+q_\ell-1})$, the coefficients of $h$ in degrees $<q_\ell$ are those of $h$
+as a series in $\mathcal U$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:C}]
-The lower bound is Corollary~\ref{cor:katz}. Take $h=\mathcal U$, which lies in $\cO[[\rmy]]$ by (b).
-By (c), $[z^n]\mathcal Y$ is a unit for $n=q_\ell^j$, and $[z^n]\mathcal Y=\varpi^{n-1}[z^n]\mathcal U$.
-So $v([z^n]\mathcal U)=-(n-1)\rho_\ell$ and
+The lower bound is Corollary~\ref{cor:katz}. Take $h=\mathcal U\in\cO[[\rmy]]$. By (c),
+$[z^n]\mathcal Y$ is a unit for $n=q_\ell^j$, and $[z^n]\mathcal Y=\varpi^{n-1}[z^n]\mathcal U$. So
+$v([z^n]\mathcal U)=-(n-1)\rho_\ell$ and
 $v(\mathcal U^{(n)}(0))=v(n!)-(n-1)\rho_\ell=\gamma_\ell n-s_\ell(n)/(\ell-1)+\rho_\ell$. For
 $n=q_\ell^j$, $s_\ell(n)=1$.
 \end{proof}
 
 \begin{remark}
-Theorem~\ref{thm:C} shows that $\lim_jv(\mathcal U^{(q_\ell^j)}(0))/q_\ell^j=\gamma_\ell$, so
-Katz's rate, and with it the constant of Theorem~\ref{thm:B} in one variable, cannot be improved.
+Theorem~\ref{thm:C} shows that $\lim_jv(\mathcal U^{(q_\ell^j)}(0))/q_\ell^j=\gamma_\ell$. So Katz's
+rate, and with it the constant of Theorem~\ref{thm:B} in one variable, cannot be improved.
 \end{remark}
 
 %======================================================================
 \section{One curve: the coupling normal form}\label{sec:onecurve}
 
-Theorem~\ref{thm:A}(a) is the Lean theorem \texttt{New.CMLattice.exists\_exponent\_tsum}. We give its
-proof in four steps. Steps~1--2 use, besides Hypothesis~\ref{hyp:curve}, two properties of CM theta
-functions that the Lean development also establishes:
-\begin{enumerate}[label=(\roman*)]
-\item for $\alpha\in\cO_K$, $\theta(\alpha z)/\theta(z)^{\alpha\bar\alpha}$ lies in $\cO[[\rmy]]$, and for
-$\alpha=\pi_\ell$ it is an even elliptic function, a polynomial $R(\rmx)$ with integral coefficients and
-$2\deg R<q_\ell$; and
-\item the coefficients of $g=-\log\theta$ are controlled by $g''=g''(0)+\rmx$.
-\end{enumerate}
-Steps~3--4 are formal consequences of Hypothesis~\ref{hyp:curve}(c).
+Throughout this section the lattice is good at $\ell$, $\chiK(\ell)\ne1$, $q=q_\ell$, $\pi=\pi_\ell$,
+and $\varpi$, $\mathcal U$, $\mathcal Y$ are as in Proposition~\ref{prop:fg}.
 
-\emph{Step 1: Frobenius congruence.} By (i), $\theta(\pi_\ell z)=\theta(z)^{q_\ell}R(\rmx)$. The low-degree coefficients of
-$\log R=q_\ell g(z)-g(\pi_\ell z)$ are $(q_\ell-\pi_\ell^n)g_n$. Since $\pi_\ell^2\mid q_\ell-\pi_\ell^n$
-for $n\ge2$, and $\pi_\ell g_n$ is integral for $n<q_\ell$ by (ii) (as $v(n(n-1))\le v(\pi_\ell)$ there),
-these are divisible by $\pi_\ell$. This forces $R\equiv1\bmod\pi_\ell$, i.e.
-$\theta(\pi_\ell z)=\theta(z)^{q_\ell}(1+\pi_\ell H)$ with $H\in\cO[[\rmy]]$.
+\subsection{Theta quotients}
 
-\emph{Step 2: averaging.} Let $g^\flat$ be the part of $g$ in degrees $\equiv\ell+1\bmod q_\ell-1$.
-Then $\exp(g^\flat-g)\in\cO[[\rmy]]$. Since $\ell\nmid q_\ell-1$, it suffices to treat the
-$(q_\ell-1)$-th power, which is $\prod_{\zeta'}\exp(\zeta'^{-\ell-1}g(\zeta'z)-g(z))$ over
-$\zeta'^{q_\ell-1}=1$. Each factor is a limit of the series
-$\theta(\alpha z)/\theta(z)^{\alpha\bar\alpha}\in\cO[[\rmy]]$ along
-$\alpha=\alpha_0^{q_\ell^n}$, where $\alpha_0\in\cO_K$ lifts $\zeta'^{-1}$; here one uses
-$\bar\alpha_0\equiv\alpha_0^\ell\bmod\pi_\ell$, the closedness of $\cO[[\rmy]]$, and the substitution
-$z\mapsto\zeta'z$. Hence $\theta(\varpi z)=\mathcal W\exp(c_\varpi\Xi_1)$ with
-$\mathcal W=\exp(g^\flat-g)(\varpi z)$ integral (Corollary~\ref{cor:katz}) and
-$\Xi_1=-g^\flat(\varpi z)/c_\varpi$.
-
-\emph{Step 3: a functional equation.} Step~1 for $g^\flat$, at $\varpi z$, gives
-$(1-\pi_\ell^n/q_\ell)[z^n]\Xi_1\equiv\lambda[z^n]\mathcal Y^{i_0}$ for some $\lambda\in\cO$, with
-$i_0=\ell+1$ if $\ell$ is inert and $i_0=2$ if $\ell=d$. As $\Xi_1$ has no terms below degree $i_0$
-and $\pi_\ell^n/q_\ell\equiv0$ for $n>2$,
+\begin{lemma}\label{lem:quotient}
+Let $\alpha\in\cO_K$ with $\alpha\equiv1\bmod2\cO_K$, and either $\ell\nmid\alpha\bar\alpha$ or
+$\alpha=\pi$. Then
 \[
-\Xi_1\equiv\lambda\,\mathcal Y^{\ell+1}\ (\ell\text{ inert}),\qquad
-\Xi_1\equiv\lambda\bigl(\mathcal Y^2-z^2/2\bigr)\ (\ell=d)\pmod{\pi_\ell}.
+\frac{\theta(\alpha z)}{\theta(z)^{\alpha\bar\alpha}}=R_\alpha(\rmx),\qquad
+R_\alpha(X)=\prod_{\{u,-u\}}\Bigl(1-\frac{X}{\wp(u)-e_1}\Bigr),
 \]
+the product over the pairs of non-zero $\alpha$-torsion points $u$ of $\C/\Lambda$. Here
+$R_\alpha\in\cO[X]$, $R_\alpha(0)=1$ and $2\deg R_\alpha<\alpha\bar\alpha$. In particular
+$\theta(\alpha z)/\theta(z)^{\alpha\bar\alpha}\in\cO[[\rmy]]$.
+\end{lemma}
 
-\emph{Step 4: solution.} For inert $\ell$, Hypothesis~\ref{hyp:curve}(c) gives
-$\mathcal Y\equiv\sum_jz^{\ell^{2j}}$, so $\mathcal Y^\ell\equiv\sum_jz^{\ell^{2j+1}}$, and by
-Lemma~\ref{lem:parity} below,
+\begin{proof}
+Put $N=\alpha\bar\alpha$, which is odd since $\alpha\equiv1\bmod2$, and
+$F(w)=\Theta(\alpha w)/\Theta(w)^N$. By Fact~\ref{fact:Theta}(b), $\abs F$ is $\Lambda$-periodic. $F$
+has simple zeros at the non-zero $\alpha$-torsion points and a pole of order $N-1$ at $0$; no
+$\alpha$-torsion point has order two. So $F/\prod_{\{u,-u\}}(\wp(w)-\wp(u))$ is entire, without zeros,
+and has periodic absolute value. Hence it is bounded and constant, and $F$ is periodic.
+
+Next, $\alpha t_0=t_0+\omega_\alpha$ with $\omega_\alpha=\frac{\alpha-1}2\cdot2t_0\in\Lambda$. By
+Fact~\ref{fact:Theta}(a), $\Theta(\alpha z+t_0)=\Theta(\alpha(z+t_0)-\omega_\alpha)$ is
+$\Theta(\alpha(z+t_0))$ times $\pm e^{az+b}$. Hence
 \[
-\mathcal Y^{\ell}\mathcal Y\equiv\sum_{e\ \mathrm{odd}}\ \sum_{j\ge0}\bigl(z^{\ell^e}z\bigr)^{\ell^j}\pmod{\pi_\ell}.
+\frac{\theta(\alpha z)}{\theta(z)^N}=C\,e^{Lz}\,F(z+t_0)=C'\,e^{Lz}\prod_{\{u,-u\}}\bigl(\rmx(z)-(\wp(u)-e_1)\bigr),
 \]
-For $\ell=d$, $\mathcal Y^2\equiv\sum_j(z^2)^{d^j}+2\sum_{e\ge1,j}(z^{d^e}z)^{d^j}$. That $\lambda$ is
-a unit for inert $\ell$ comes from the recursion
-$(4n+6)h_{n+2}+(n+1)a_1^2h_{n+1}+(4n+2)h_n\equiv0$ for $h_n=[z^{\ell-1}]\rmx^n$, which leads from
-$h_1$ to $h_{(\ell-1)/2}=1$.
+because $\wp(z+t_0)-\wp(u)=\rmx(z)-(\wp(u)-e_1)$. The left side is even (Lemma~\ref{lem:model}(a)) and
+the product is even, so $L=0$. Evaluating at $z=0$ fixes $C'$ and gives the formula.
+
+Integrality: $\wp(u)-e_1$ is the $\rmx$-coordinate of the point $u$ on the model of
+Lemma~\ref{lem:model}(b), whose origin is at infinity. If $\ell\nmid N$, the point $u$ has odd order
+prime to $\ell$ and $u\ne t_0$, so it does not reduce to the reduction of $t_0=(0,0)$, because reduction
+is injective on torsion of order prime to $\ell$. Hence $v(\wp(u)-e_1)\le0$. If $\alpha=\pi$, the point
+$u$ is in the kernel of $[\pi]$, which reduces to the origin (the reduction of $[\pi]$ is purely
+inseparable), so $v(\wp(u)-e_1)<0$. In both cases $1/(\wp(u)-e_1)$ is integral. The degree is $(N-1)/2$.
+\end{proof}
+
+\subsection{The four steps}
+
+\emph{Step 1: Frobenius congruence. We show $qg(z)-g(\pi z)\in\pi\,\cO[[\rmy]]$.}
+Note $\pi\equiv1\bmod2\cO_K$: for inert $\ell$, $\pi=\ell$ is odd; for $\ell=d\equiv7\bmod8$,
+$\sqrt{-d}=2\beta_K-1$. By Lemma~\ref{lem:quotient}, $\theta(\pi z)=\theta(z)^qR(\rmx)$ with
+$R\in\cO[X]$, $R(0)=1$, $2\deg R<q$. Put $G=qg(z)-g(\pi z)=\log R(\rmx)$. Since $g$ is even with
+$g''=\rmx+c$, we have $g_2=c/2$ and $g_n=\rmx_{n-2}/(n(n-1))$ for $n\ge3$, where $\rmx_m=[z^m]\rmx$. So
+$G_n=(q-\pi^n)g_n$. We claim $v(G_n)\ge v(\pi)$ for $n<q$:
+\begin{itemize}
+\item $n=2$: $G_2=(q-\pi^2)c/2$, which is $0$ for inert $\ell$ and $dc$ for $\ell=d$; in the latter case
+$v(dc)\ge\frac12$ by goodness.
+\item $3\le n<q$, $n$ even: $\pi^2\mid q-\pi^n$; $\rmx_{n-2}$ is integral by Corollary~\ref{cor:katz}
+(as $n-2<q$); and $v(n(n-1))\le v(\pi)$, because $n<q$ ($n<\ell^2$ if $\ell$ is inert, $n<d$ if
+$\ell=d$).
+\end{itemize}
+Now suppose $R\not\equiv1\bmod\pi$ and let $k\ge1$ be least with $R_k\not\equiv0$. Since
+$\rmx=z^2+\cdots$ has integral coefficients in degrees $<q$, $R(\rmx)\equiv1+R_kz^{2k}+O(z^{2k+1})$
+modulo $\pi$ in degrees $<q$, with $2k<q$. On the other hand $R(\rmx)=\exp(G)$ with $G(0)=0$ and $G$
+divisible by $\pi$ in degrees $<q$. In those degrees only $G^m/m!$ with $2m<q$ contribute, and
+$v(\pi^m/m!)\ge v(\pi)$ for $m\ge1$: $m-\frac{m-1}{\ell-1}\ge1$ for inert $\ell$, and
+$\frac m2-\frac{m-1}{d-1}\ge\frac12$ for $\ell=d$. So $\exp(G)\equiv1$ in degrees $<q$, a
+contradiction. Hence $R=1+\pi R'$ with $R'\in\cO[X]$. Since $v(\pi^m/m)\ge v(\pi)$ for $m\ge1$,
+$G=\log(1+\pi R'(\rmx))\in\pi\,\cO[[\rmy]]$.
+
+\emph{Step 2: averaging. Let $g^\flat$ be the part of $g$ in the degrees $\equiv\ell+1\bmod q-1$. We show
+$\exp(g^\flat-g)\in\cO[[\rmy]]$.} By orthogonality of the characters of $\mu$,
+\[
+(q-1)(g^\flat-g)=\sum_{\zeta'\in\mu}\bigl(\zeta'^{-\ell-1}g(\zeta'z)-g(z)\bigr).
+\]
+Fix $\zeta'$, and choose $\alpha_0\in\cO_K$ with $\alpha_0\equiv\zeta'^{-1}\bmod\pi$ and
+$\alpha_0\equiv1\bmod2\cO_K$ (Chinese remainder theorem). Put $\alpha_n=\alpha_0^{q^n}$. Then
+$\alpha_n\equiv1\bmod2$ and $\ell\nmid\alpha_n\bar\alpha_n$, and $\ell$-adically
+$\alpha_n\to\zeta'^{-1}$. Moreover $\alpha_n\bar\alpha_n\to\zeta'^{-\ell-1}$, because
+$\bar\alpha_0\equiv\alpha_0^\ell\bmod\pi$ for inert $\ell$ (conjugation is Frobenius on the residue
+field $\F_{\ell^2}$). For $\ell=d$ conjugation is trivial on $\F_d$, and the limit is
+$\zeta'^{-2}=\zeta'^{-d-1}$. By Lemma~\ref{lem:quotient} and Lemma~\ref{lem:fg}(b),
+\[
+\exp\bigl(\alpha_n\bar\alpha_n\,g(\alpha_n^{-1}z)-g(z)\bigr)
+=\frac{\theta(\alpha_n w)}{\theta(w)^{\alpha_n\bar\alpha_n}}\Big|_{w=\alpha_n^{-1}z}
+=R_{\alpha_n}\bigl(\rmx(\alpha_n^{-1}z)\bigr)\in\cO[[\rmy]],
+\]
+and as $n\to\infty$ these converge, coefficientwise in $z$, to
+$\exp(\zeta'^{-\ell-1}g(\zeta'z)-g(z))$. By Lemma~\ref{lem:fg}(d) the limit lies in $\cO[[\rmy]]$. Take
+the product over $\zeta'$, and then the $(q-1)$-th root: $q-1$ is a unit, and
+$(1+T)^{1/(q-1)}=\sum_k\binom{1/(q-1)}kT^k$ has $\ell$-integral coefficients.
+
+Consequently
+\[
+\theta(\varpi z)=\mathcal W(z)\exp\bigl(c_\varpi\Xi_1(z)\bigr),\qquad
+\mathcal W=\exp\bigl((g^\flat-g)(\varpi z)\bigr),\quad\Xi_1=-g^\flat(\varpi z)/c_\varpi,
+\]
+with $\mathcal W$ integral by Corollary~\ref{cor:katz}.
+
+\emph{Step 3: the functional equation.} The projection
+$h\mapsto\frac1{q-1}\sum_{\zeta'}\zeta'^{-\ell-1}h(\zeta'z)$ preserves $\pi\cO[[\rmy]]$ and commutes with
+$z\mapsto\pi z$. Applied to Step~1 it gives $qg^\flat(z)-g^\flat(\pi z)=\pi A^\flat$ with
+$A^\flat\in\cO[[\rmy]]=\cO[[\mathcal U]]$ and $A^\flat(\zeta'z)=\zeta'^{\ell+1}A^\flat(z)$. Since
+$\mathcal U(\zeta'z)=\zeta'\mathcal U(z)$, $A^\flat=\sum_ka_k\mathcal U^k$ with $a_k\in\cO$ and
+$a_k=0$ unless $k\equiv\ell+1\bmod q-1$. Substitute $\varpi z$, use
+$\mathcal U(\varpi z)=\varpi\mathcal Y(z)$ and divide by $-c_\varpi=-\varpi^{\ell+1}/\ell$:
+\[
+q\,\Xi_1(z)-\Xi_1(\pi z)=-\pi\ell\sum_ka_k\varpi^{k-\ell-1}\mathcal Y(z)^k .
+\]
+Recall $\varpi^{q-1}=-c_0^{q-1}\pi$.
+\begin{itemize}
+\item \emph{$\ell$ inert} ($\pi=\ell$, $q=\ell^2$): the $k$ are $\ell+1+m(q-1)$, and $\varpi^{k-\ell-1}$ is
+divisible by $\pi$ for $m\ge1$. Dividing by $q$,
+$\Xi_1(z)-\ell^{-2}\Xi_1(\ell z)=\lambda\mathcal Y^{\ell+1}+\ell(\text{integral})$ with $\lambda=-a_{\ell+1}$.
+Coefficientwise, $(1-\ell^{n-2})[z^n]\Xi_1=\lambda[z^n]\mathcal Y^{\ell+1}+\ell(\text{integral})$. As
+$\Xi_1$ only has degrees $n\ge\ell+1\ge4$, $1-\ell^{n-2}\equiv1$ is a unit. So $\Xi_1$ is integral and
+$\Xi_1\equiv\lambda\mathcal Y^{\ell+1}\pmod\ell$.
+\item \emph{$\ell=d$} ($\pi^2=-d$, $q=d$): the $k$ are $2+m(d-1)$; $\varpi^{k-d-1}$ is
+$(-c_0^{d-1}\pi)^{-1}$ for $m=0$, $1$ for $m=1$, and divisible by $\pi$ for $m\ge2$. Dividing by $d$,
+$\Xi_1(z)-d^{-1}\Xi_1(\pi z)=\lambda\mathcal Y^2+\pi(\text{integral})$ with $\lambda=a_2c_0^{1-d}$.
+Coefficientwise, $(1+\pi^{n-2})[z^n]\Xi_1\equiv\lambda[z^n]\mathcal Y^2$. For $n=2$ the factor is
+$2$; for $n\ge4$ it is $\equiv1$; odd $n$ do not occur. So $\Xi_1$ is integral and
+$\Xi_1\equiv\lambda(\mathcal Y^2-z^2/2)\pmod\pi$.
+\end{itemize}
+
+\emph{Step 4: solution.} By Proposition~\ref{prop:fg}(c), $\mathcal Y\equiv\sum_jz^{q^j}$. For inert
+$\ell$, $\mathcal Y^\ell\equiv\sum_jz^{\ell^{2j+1}}$ (Frobenius is additive modulo $\ell$), and by
+Lemma~\ref{lem:parity},
+\[
+\mathcal Y^{\ell+1}\equiv\Bigl(\sum_{i\ \mathrm{odd}}z^{\ell^i}\Bigr)\Bigl(\sum_{i\ \mathrm{even}}z^{\ell^i}\Bigr)
+=\sum_{e\ \mathrm{odd}}\ \sum_{j\ge0}\bigl(z^{\ell^e}z\bigr)^{\ell^j}\pmod\ell .
+\]
+For $\ell=d$,
+$\mathcal Y^2-\tfrac{z^2}2\equiv\tfrac12z^2+\sum_{j\ge1}(z\cdot z)^{d^j}+2\sum_{e\ge1,j\ge0}(z^{d^e}z)^{d^j}$.
+In both cases $\Xi_1$ has the asserted shape, with $\lambda_{ej}=\lambda$ for inert $\ell$.
 
 \begin{lemma}[Parity pairing]\label{lem:parity}
 For indeterminates $x_0,x_1,\dots$,
@@ -366,11 +574,20 @@ opposite parity. Such a pair is $\{j,j+e\}$ for exactly one $j\ge0$ (the smaller
 $e$ (the difference). With $x_i=z^{\ell^i}$, $x_jx_{j+e}=(z\cdot z^{\ell^e})^{\ell^j}$.
 \end{proof}
 
-\begin{remark}
-Step~4 is where supersingularity enters: $\mathcal Y\equiv\sum_jz^{\ell^{2j}}$ is the special
-Lubin--Tate series of height two, and the parity pairing turns its product with its Frobenius twist
-into couplings with odd $e$.
-\end{remark}
+\emph{The constant $\lambda$ is a unit for inert $\ell$.} Since $\mathcal U=z+O(z^q)$ and
+$\ell+1<q$, $a_{\ell+1}=[z^{\ell+1}]A^\flat=[z^{\ell+1}](qg-g(\ell z))/\ell
+=\frac{1-\ell^{\ell-1}}{\ell+1}\,h_1$, with $h_n=[z^{\ell-1}]\rmx^n$. These $h_n$ are integral
+(Corollary~\ref{cor:katz}). By Lemma~\ref{lem:model}(c),
+$(\rmx^n\rmx')'=(4n+6)\rmx^{n+2}+(n+1)a_1^2\rmx^{n+1}+(4n+2)\rmx^n$. The coefficient of $z^{\ell-1}$ of a
+derivative $F'$ is $\ell[z^\ell]F$, and $[z^\ell](\rmx^n\rmx')$ is integral. Hence
+\[
+(4n+6)h_{n+2}+(n+1)a_1^2h_{n+1}+(4n+2)h_n\equiv0\pmod\ell .
+\]
+Starting from $h_0=0$, the recursion expresses each $h_n$, $n\le(\ell-1)/2$, as an integral multiple of
+$h_1$; this uses that $4n+6$ is a unit for $n+2\le(\ell-1)/2$. But $h_{(\ell-1)/2}=1$, because
+$\rmx^{(\ell-1)/2}=z^{\ell-1}+\cdots$. So $h_1$ is a unit (for $\ell=3$ directly $h_1=1$). \qed
+
+This completes the proof of Theorem~\ref{thm:A}(a).
 
 %======================================================================
 \section{Many variables}\label{sec:many}
@@ -516,7 +733,7 @@ elimination. We do not need it here.
 \end{remark}
 
 \begin{corollary}\label{cor:theta}
-Under Hypothesis~\ref{hyp:curve}, the conclusion of Theorem~\ref{thm:B} holds for every product of
+For a normalised CM lattice good at $\ell$, the conclusion of Theorem~\ref{thm:B} holds for every product of
 theta functions along a resolution of the identity by vectors integral above $\ell$, times an
 integral series in the $\rmy(u_j^\dagger z)$.
 \end{corollary}
@@ -602,21 +819,44 @@ checks
 v_\ell([z^n]t)\ge-\frac{n-1}{\ell^2-1}\quad(n\le90),\qquad
 v_\ell([z^n]t)=-\frac{n-1}{\ell^2-1}\quad(n=\ell^{2j}\le90).
 \]
-This is the Lubin--Tate behaviour that Hypothesis~\ref{hyp:curve} encodes, and the mechanism of
+This is the Lubin--Tate behaviour of Proposition~\ref{prop:fg}, and the mechanism of
 Theorem~\ref{thm:C}. Observed: $v=0,-1,-10$ at $n=1,9,81$ for $\ell=3$ on both curves; $v=-1$ at
 $n=49$ ($\ell=7$) and at $n=25$ ($\ell=5$). The second curve has CM by $\Q(\sqrt{-7})$, the field of
 the setting with $d=7$.
 
+\subsection*{\texttt{check\_theorem\_A.py} and \texttt{compute\_constants.py}}
+These test Theorem~\ref{thm:A}(a) and every step of its proof on the lattice of
+Example~\ref{ex:d7}. \texttt{compute\_constants.py} computes, from theta constants and
+$s_2=G_2(\tau)-\pi/\operatorname{Im}\tau$ at $\tau=\frac{1+\sqrt{-7}}2$, the values $a_1^4=63$ and
+$c=2/\sqrt7$ for $t_0=\frac12$. \texttt{check\_theorem\_A.py} works with the curve
+$v^2=\rmx^3+\frac{a_1^2}4\rmx^2+\rmx$, $v=\rmy+\frac{a_1}2\rmx$, all of whose series have coefficients
+in $\Q(\sqrt7)$. It computes $\rmx(z)$ and $v(z)$ exactly to degree $130$, at $\ell=3$ (both $3$-adic
+embeddings of $\Q(\sqrt7)$), $\ell=5$ and $\ell=7=d$, for both signs of $\sqrt7$. It checks:
+\begin{itemize}
+\item Proposition~\ref{prop:fg}(b),(c): $\mathcal U\in\cO[[v]]$; $v(\mathcal U_n)=-(n-1)\rho_\ell$ at
+$n=q_\ell^j$ (observed $0,-1,-10$ at $n=1,9,81$ for $\ell=3$; $-1$ at $n=25$ for $\ell=5$; $-\frac12,-4$ at
+$n=7,49$ for $\ell=7$); and $v(\mathcal U_n)+(n-1)\rho_\ell\ge v(\pi_\ell)$ otherwise;
+\item Step~1: $qg(z)-g(\pi z)\in\pi\,\cO[[v]]$;
+\item Step~2: $\exp(g^\flat-g)\in\cO[[v]]$;
+\item Steps~3--4: $\Xi_1$ is integral and $\Xi_1\equiv\lambda\mathcal Y^{\ell+1}$ ($\ell=3,5$, with
+$\lambda$ a unit) or $\Xi_1\equiv\lambda(\mathcal Y^2-z^2/2)$ ($\ell=7$) modulo $\pi_\ell$.
+\end{itemize}
+All checks pass in all eight configurations. As negative controls, with $c$ replaced by $0$,
+$-2/\sqrt7$ or $4/\sqrt7$, Step~2 fails at $\ell=3,5$ and Steps~1 and~3--4 fail at $\ell=7$; with
+$\lambda$ doubled, Steps~3--4 fail. The congruence of Steps~3--4 is attained with no room to spare at
+$n=12$ ($\ell=3$).
+
 %======================================================================
 \section{Open points}
 \begin{enumerate}
-\item Hypothesis~\ref{hyp:curve}, and properties (i)--(ii) of Section~\ref{sec:onecurve}, are proved in
-the Lean development. They should be derived in the text from Lubin--Tate theory and the classical
-theory of the sigma function, with an explicit description of which CM lattices satisfy them.
-\item Steps~1--4 of Section~\ref{sec:onecurve} are machine-checked but given here in outline. A full
-human proof should be written, in particular for the limits in Step~2 and the recursion in Step~4.
-\item The hypothesis $d\equiv7\bmod8$ comes from the model with a rational $2$-torsion point and
-$2$ split. It should be removable.
+\item Describe all normalised CM lattices that are good at a given $\ell$
+(Definition~\ref{def:good}), and compute $a_1$ and $c=e_1+s_2(\Lambda)$ in closed form beyond
+Example~\ref{ex:d7}; for $d=7$ the value $c=2/\sqrt7$ is established numerically.
+\item The proofs use $d\equiv3\bmod4$ and odd $\ell$; the stronger $d\equiv7\bmod8$ (so that $2$
+splits) is only used to make every inert prime odd. Remove it, and treat $\ell=2$.
+\item Fact~\ref{fact:Theta}(b) is used in the form ``$\abs{\Theta(\alpha w)/\Theta(w)^{\alpha\bar\alpha}}$
+is periodic''; a self-contained proof from the Legendre relation would make the paper independent of
+\cite{deshalit}.
 \item Theorem~\ref{thm:B} for products of minors, and a many-variable sharpness statement, are in the
 Lean development and could be added.
 \item A systematic comparison with Katz~\cite{katz}, Bannai--Kobayashi~\cite{bk}, Guerzhoy~\cite{guerzhoy},
@@ -625,6 +865,9 @@ before claiming novelty.
 \end{enumerate}
 
 \begin{thebibliography}{9}
+\bibitem{deshalit} E.~de Shalit, \emph{Iwasawa theory of elliptic curves with complex multiplication},
+Perspectives in Mathematics~3, Academic Press, 1987.
+\bibitem{hazewinkel} M.~Hazewinkel, \emph{Formal groups and applications}, Academic Press, 1978.
 \bibitem{bk} K.~Bannai and S.~Kobayashi, \emph{Algebraic theta functions and the $p$-adic
 interpolation of Eisenstein--Kronecker numbers}, Duke Math.\ J.\ \textbf{153} (2010); arXiv:math/0610163.
 \bibitem{guerzhoy} P.~Guerzhoy, \emph{The Ramanujan differential operator, a certain CM elliptic curve

@@ -85,4 +85,5 @@ This is a draft. It has not been refereed.
   - prove the needed form of the Θ transformation directly;
   - compare carefully with Katz, Bannai–Kobayashi, Guerzhoy and Larson–Smith before claiming
     novelty.
-- Authorship and credit are still to be decided.
+- Author: Sumit Kumar Jha. The method and the original formal proofs come from the sources above
+  (Alpöge's method; the Lean development), and they are credited in the paper.
